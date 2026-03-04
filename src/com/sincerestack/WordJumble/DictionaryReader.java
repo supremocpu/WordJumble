@@ -16,8 +16,8 @@ public class DictionaryReader {
         loadFile(path, dictionary);
     }
 
-    private void loadFile(String filename, ArrayList<String> dictionary) {
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+    private void loadFile(String filePath, ArrayList<String> dictionary) {
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
             while ((line = br.readLine()) != null) {
                 line = line.trim();
@@ -26,7 +26,7 @@ public class DictionaryReader {
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error reading dictionary file: " + filename);
+            System.out.println("Error reading dictionary file: " + filePath);
             System.exit(1);
         }
     }
